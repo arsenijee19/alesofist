@@ -1,0 +1,20 @@
+---
+deployment:
+  tasks:
+    - /bin/cp -R app /home/gamestorrs/gamestore/
+    - /bin/cp -R bootstrap /home/gamestorrs/gamestore/
+    - /bin/cp -R config /home/gamestorrs/gamestore/
+    - /bin/cp -R database /home/gamestorrs/gamestore/
+    - /bin/cp -R deploy /home/gamestorrs/gamestore/
+    - /bin/cp -R resources /home/gamestorrs/gamestore/
+    - /bin/cp -R routes /home/gamestorrs/gamestore/
+    - /bin/cp composer.json /home/gamestorrs/gamestore/composer.json
+    - /bin/cp composer.lock /home/gamestorrs/gamestore/composer.lock
+    - /bin/cp artisan /home/gamestorrs/gamestore/artisan
+    - /bin/cp deploy/cpanel/index.php /home/gamestorrs/public_html/index.php
+    - /bin/cp public/.htaccess /home/gamestorrs/public_html/.htaccess
+    - /bin/cp -R public/assets /home/gamestorrs/public_html/
+    - /bin/cp public/favicon.ico /home/gamestorrs/public_html/favicon.ico
+    - /bin/cp public/robots.txt /home/gamestorrs/public_html/robots.txt
+    - /opt/cpanel/ea-php85/root/usr/bin/php /home/gamestorrs/gamestore/artisan migrate --force
+    - /opt/cpanel/ea-php85/root/usr/bin/php /home/gamestorrs/gamestore/artisan optimize:clear
