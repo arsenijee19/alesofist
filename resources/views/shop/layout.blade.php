@@ -12,6 +12,10 @@
 @else
 <link rel="canonical" href="{{ url()->current() }}">
 @endif
+<link rel="icon" href="{{ asset('favicon.ico') }}" sizes="32x32">
+<link rel="icon" type="image/png" href="{{ asset('assets/icon-192.png') }}" sizes="192x192">
+<link rel="apple-touch-icon" href="{{ asset('assets/icon-180.png') }}">
+<meta name="theme-color" content="#4b1f4f">
 <link rel="stylesheet" href="{{ asset('assets/shop.css').'?v='.(is_file(public_path('assets/shop.css')) ? filemtime(public_path('assets/shop.css')) : '1') }}">
 <link rel="stylesheet" href="{{ asset('assets/interface.css').'?v='.(is_file(public_path('assets/interface.css')) ? filemtime(public_path('assets/interface.css')) : '1') }}">
 <script src="{{ asset('assets/shop.js').'?v='.(is_file(public_path('assets/shop.js')) ? filemtime(public_path('assets/shop.js')) : '1') }}" defer></script>
@@ -22,7 +26,7 @@
 @unless(request()->is('admin*'))
 <header class="header">
 <div class="wrap top">
-<a class="brand" href="{{ route('home') }}"><b class="mark" aria-hidden="true">G</b> Game<span>Store</span></a>
+<a class="brand" href="{{ route('home') }}"><img class="mark-logo" src="{{ asset('assets/icon-64.png') }}" alt="" width="32" height="32"> Game<span>Store</span></a>
 <form class="search" action="{{ route('catalog') }}" role="search">
 <input type="search" name="q" value="{{ request('q') }}" placeholder="Pretražite igre, pretplate i opremu" aria-label="Pretraga proizvoda" autocomplete="off">
 <button aria-label="Pretražite" type="submit"><x-shop-icon name="search" /><span>Pretražite</span></button>
@@ -48,7 +52,8 @@
 @unless(request()->is('admin*'))
 <footer class="store-footer">
     <div class="wrap foot">
-        <a class="brand" href="{{ route('home') }}"><b class="mark" aria-hidden="true">G</b> Game<span>Store</span></a>
+        <a class="brand" href="{{ route('home') }}"><img class="mark-logo" src="{{ asset('assets/icon-64.png') }}" alt="" width="32" height="32"> Game<span>Store</span></a>
+        <a class="footer-logo" href="{{ route('home') }}" aria-label="Alesofist"><img src="{{ asset('assets/logo.png') }}" alt="Alesofist" width="120" height="120" loading="lazy"></a>
         <nav class="footer-links" aria-label="Podrška i informacije">
             <a href="{{ route('info', 'kontakt') }}">Kontakt</a>
             <a href="{{ route('info', 'uslovi') }}">Uslovi prodaje</a>

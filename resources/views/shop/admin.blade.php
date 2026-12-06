@@ -7,7 +7,7 @@
     $sectionIcons = ['pregled'=>'dashboard','porudzbine'=>'cart','servis'=>'tool','proizvodi'=>'box','kategorije'=>'layers','uvoz'=>'refresh','podesavanja'=>'settings'];
 @endphp
 <aside class="admin-sidebar">
-    <a class="brand" href="{{ route('admin') }}"><b class="mark" aria-hidden="true">G</b> Game<span>Store</span></a>
+    <a class="brand" href="{{ route('admin') }}"><img class="mark-logo" src="{{ asset('assets/icon-64.png') }}" alt="" width="32" height="32"> Game<span>Store</span></a>
     <nav class="admin-nav" aria-label="Administracija">
         @foreach($navGroups as $group => $keys)
         <div class="admin-nav-group" role="group" aria-label="{{ $group }}">
