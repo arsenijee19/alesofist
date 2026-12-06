@@ -247,7 +247,7 @@ final class Store
                 \Illuminate\Support\Facades\Bus::dispatch($job);
             }
         }, 3);
-        \App\Shop\Telegram::newOrder($reference, $data['email'], $data['phone'], Catalog::money((int) DB::table('orders')->where('reference', $reference)->value('total')));
+        \App\Shop\Telegram::newOrder((int) DB::table('orders')->where('reference', $reference)->value('id'));
         $request->session()->forget('cart');
         return redirect()->route('order', $token);
     }
@@ -278,7 +278,7 @@ final class Store
                 ?? config('shop.operations_email');
             $this->queueInternalNotice($id, 'service', [$recipient]);
         }, 3);
-        \App\Shop\Telegram::newService($serviceRef, $data['device'], $data['email'], $data['phone'], $data['name']);
+        \App\Shop\Telegram::newService($serviceRef, $data['device'], $data['email'], $data['phone'], $data['name'], $data['description']);
         return redirect()->route('service.track', $token);
     }
 
