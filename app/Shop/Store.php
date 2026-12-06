@@ -247,6 +247,7 @@ final class Store
                 \Illuminate\Support\Facades\Bus::dispatch($job);
             }
         }, 3);
+        \App\Shop\Telegram::newOrder($reference, $data['email'], $data['phone'], Catalog::money((int) DB::table('orders')->where('reference', $reference)->value('total')));
         $request->session()->forget('cart');
         return redirect()->route('order', $token);
     }
@@ -267,15 +268,17 @@ final class Store
     {
         $data = $request->validate(['name' => 'required|string|max:120', 'email' => 'required|email|max:190', 'phone' => 'required|string|max:40', 'device' => 'required|string|max:120', 'description' => 'required|string|max:2000']);
         $token = Str::random(64);
-        DB::transaction(function () use ($data, $token) {
+        $serviceRef = 'SR-' . Str::upper(Str::random(10));
+        DB::transaction(function () use ($data, $token, $serviceRef) {
             $id = DB::table('service_requests')->insertGetId([
-                ...$data, 'reference' => 'SR-' . Str::upper(Str::random(10)),
+                ...$data, 'reference' => $serviceRef,
                 'access_hash' => hash('sha256', $token), 'status' => 'submitted', 'created_at' => now(), 'updated_at' => now(),
             ]);
             $recipient = DB::table('shop_settings')->where('key', 'operations_email')->value('value')
                 ?? config('shop.operations_email');
             $this->queueInternalNotice($id, 'service', [$recipient]);
         }, 3);
+        \App\Shop\Telegram::newService($serviceRef, $data['device'], $data['email'], $data['phone'], $data['name']);
         return redirect()->route('service.track', $token);
     }
 
