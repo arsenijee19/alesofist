@@ -53,7 +53,6 @@
 <footer class="store-footer">
     <div class="wrap foot">
         <a class="brand" href="{{ route('home') }}"><img class="mark-logo" src="{{ asset('assets/icon-64.png') }}" alt="" width="32" height="32"> Game<span>Store</span></a>
-        <a class="footer-logo" href="{{ route('home') }}" aria-label="Alesofist"><img src="{{ asset('assets/logo.png') }}" alt="Alesofist" width="120" height="120" loading="lazy"></a>
         <nav class="footer-links" aria-label="Podrška i informacije">
             <a href="{{ route('info', 'kontakt') }}">Kontakt</a>
             <a href="{{ route('info', 'uslovi') }}">Uslovi prodaje</a>

@@ -371,5 +371,5 @@ form input.gs-select-native{position:absolute!important;inline-size:1px!importan
 .quick-field{position:relative}
 
 .mark-logo{width:32px;height:32px;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:4px;object-fit:cover}
-.footer-logo{display:block;line-height:0}.footer-logo img{width:120px;height:120px;border-radius:16px;object-fit:cover;box-shadow:0 6px 24px #0006}
-@media(max-width:490px){.footer-logo img{width:96px;height:96px}}
+.brand-banner{margin:0 0 44px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#5b2260,#2c1033);display:flex;justify-content:center}
+.brand-banner img{width:100%;height:clamp(260px,42vw,520px);object-fit:cover;object-position:center}

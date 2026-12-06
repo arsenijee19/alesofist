@@ -19,5 +19,6 @@
 </section>
 @endif
 <section class="service-banner section"><div><h2>Servis konzola i kontrolera</h2><p>Opišite kvar i pratite status servisnog zahteva.</p></div><a class="button secondary" href="{{ route('service') }}">Pošaljite zahtev</a></section>
+<section class="brand-banner" aria-label="Alesofist"><img src="{{ asset('assets/logo-large.jpg') }}" alt="Alesofist" width="554" height="554" loading="lazy"></section>
 </div>
 @endsection
